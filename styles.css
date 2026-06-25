@@ -378,10 +378,27 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---- Contato ---- */
+#contato {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#contato .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#contato .section__head { text-align: center; }
+#contato .section__lead { margin-inline: auto; }
+
 .contact {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
+  width: 100%;
   max-width: 620px;
 }
 
