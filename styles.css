@@ -444,8 +444,10 @@ a { color: inherit; text-decoration: none; }
 .contact__body {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   min-width: 0;
-  margin-right: auto;
+  flex: 1;
 }
 
 .contact__label {
