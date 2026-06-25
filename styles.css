@@ -380,18 +380,25 @@ a { color: inherit; text-decoration: none; }
 /* ---- Contato ---- */
 #contato {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-block: clamp(2rem, 6vh, 4rem);
 }
 
 #contato .container {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
-#contato .section__head { text-align: center; }
+#contato .section__head {
+  text-align: center;
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
 #contato .section__lead { margin-inline: auto; }
 
 .contact {
