@@ -54,17 +54,17 @@
   }
 
   /* ---- Botão de copiar e-mail com feedback visual ---- */
-  var EMAIL = 'nogueira116@gmail.com';
   var copyBtn = document.getElementById('copyBtn');
   var copyResetTimer;
 
   function showCopied() {
-    copyBtn.textContent = '✓ Copiado!';
+    var textEl = copyBtn.querySelector('.contact__copy-text');
     copyBtn.classList.add('is-copied');
+    if (textEl) { textEl.textContent = 'Copiado!'; }
     clearTimeout(copyResetTimer);
     copyResetTimer = setTimeout(function () {
-      copyBtn.textContent = 'Copiar e-mail';
       copyBtn.classList.remove('is-copied');
+      if (textEl) { textEl.textContent = 'Copiar'; }
     }, 2000);
   }
 
@@ -82,13 +82,14 @@
 
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
+      var email = copyBtn.getAttribute('data-email') || '';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(EMAIL).then(showCopied, function () {
-          fallbackCopy(EMAIL);
+        navigator.clipboard.writeText(email).then(showCopied, function () {
+          fallbackCopy(email);
           showCopied();
         });
       } else {
-        fallbackCopy(EMAIL);
+        fallbackCopy(email);
         showCopied();
       }
     });
